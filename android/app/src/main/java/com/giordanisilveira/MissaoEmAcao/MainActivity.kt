@@ -3,6 +3,10 @@ import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
 import android.os.Bundle
+import android.view.View
+
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -21,6 +25,21 @@ class MainActivity : ReactActivity() {
     SplashScreenManager.registerOnActivity(this)
     // @generated end expo-splashscreen
     super.onCreate(null)
+    resizeContentForKeyboard()
+  }
+
+  /**
+   * No Android 16+ o edge-to-edge é obrigatório e o adjustResize deixa de redimensionar a tela.
+   * Aplica a altura do teclado como padding para que ele não cubra os campos.
+   */
+  private fun resizeContentForKeyboard() {
+    if (Build.VERSION.SDK_INT < 36) return
+    val content = findViewById<View>(android.R.id.content)
+    ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+      val rootInsets = ViewCompat.getRootWindowInsets(view) ?: insets
+      view.setPadding(0, 0, 0, rootInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+      insets
+    }
   }
 
   /**

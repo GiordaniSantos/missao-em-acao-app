@@ -2,6 +2,7 @@ import 'react-native-gesture-handler';
 import { StoreWrapper } from '~/store/StoreWrapper';
 import RootStack from './src/navigation';
 import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as SplashScreen from 'expo-splash-screen';
 
 SplashScreen.preventAutoHideAsync();
@@ -23,9 +24,11 @@ const linking = {
 export default function App() {
   return(
     <StoreWrapper>
-      <NavigationContainer linking={linking}>
-        <RootStack />
-      </NavigationContainer>
+      <SafeAreaProvider>
+        <NavigationContainer linking={linking}>
+          <RootStack />
+        </NavigationContainer>
+      </SafeAreaProvider>
     </StoreWrapper>
   );
 }

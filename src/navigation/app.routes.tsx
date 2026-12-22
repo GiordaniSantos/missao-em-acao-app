@@ -1,9 +1,10 @@
-import React, { useState, useEffect, Component } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { Text, View, StyleSheet, StatusBar, Image, ImageSourcePropType } from 'react-native';
 import Icon from '@expo/vector-icons/FontAwesome5';
 import { createDrawerNavigator, DrawerContentComponentProps, DrawerContentScrollView, DrawerItem, DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation, ParamListBase, useIsFocused } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Membresia from '~/screens/Membresia';
 import RelatorioMensal from '~/screens/Relatorio/RelatorioMensal';
 import VisitaCrente from '~/screens/Visitas/VisitaCrente';
@@ -317,8 +318,9 @@ const CustomDrawerContent: React.FC<CustomDrawerContentProps> = (props) => {
 
 const Drawer = createDrawerNavigator();
 
-export default class AppRoutes extends Component<{}, {}> {
-  render() {
+export default function AppRoutes() {
+    const insets = useSafeAreaInsets();
+
     return (
       <Drawer.Navigator
         screenOptions={{
@@ -333,6 +335,8 @@ export default class AppRoutes extends Component<{}, {}> {
             color: '#fff',
           },
           headerRight: () => <HeaderRightButton />,
+          // Evita que a barra de navegação do Android cubra o conteúdo (edge-to-edge)
+          sceneStyle: { paddingBottom: insets.bottom },
         }}
         initialRouteName="Início"
         drawerContent={(props) => <CustomDrawerContent {...props} />}
@@ -351,7 +355,6 @@ export default class AppRoutes extends Component<{}, {}> {
         ))}
       </Drawer.Navigator>
     );
-  }
 }
 
 const styles = StyleSheet.create({
